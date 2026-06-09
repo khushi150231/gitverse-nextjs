@@ -1,0 +1,6 @@
+{
+  "title": "Fix invalid JSON syntax and dependency conflicts in package.json",
+  "body": "### Description\nThis PR resolves the `EJSONPARSE` and `ERESOLVE` errors encountered during `npm install` out of the box due to syntax errors and peer dependency conflicts.\n\n**Fixes #1214**\n\n### Changes Made\n- **Fixed JSON Syntax:** Added missing commas and removed duplicate entries in the `scripts` and `dependencies` sections of `package.json`.\n- **Resolved Dependency Conflict:** Upgraded `@typescript-eslint/parser` from `^6.14.0` to `^8.60.0` in `devDependencies` to correctly align with the peer dependency requirement of `@typescript-eslint/eslint-plugin`.\n- Updated `package-lock.json` by running a successful `npm install`.\n\n### Testing\n- [x] Tested locally with `npm install` (installs cleanly without errors).\n- [x] Verified that the Next.js development server starts successfully.",
+  "head": "khushi150231:fix-issue-1214",
+  "base": "main"
+}
